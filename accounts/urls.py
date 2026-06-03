@@ -4,7 +4,6 @@ from .views import RegisterAPIView
 
 urlpatterns = [
     path(
-        "register/",
-        RegisterAPIView.as_view()
+        "register/",RegisterAPIView.as_view()
     ),
 ]
