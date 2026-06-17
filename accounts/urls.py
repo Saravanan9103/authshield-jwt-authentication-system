@@ -1,6 +1,8 @@
 from django.urls import path
 from .views import RegisterAPIView,LoginAPIView,ProfileAPIView,DeleteAccountAPIView,LogoutAPIView
-
+from rest_framework_simplejwt.views import (
+    TokenRefreshView
+)
 
 urlpatterns = [
     path(
@@ -18,7 +20,11 @@ urlpatterns = [
         DeleteAccountAPIView.as_view()
     ),
     path(
-    "logout/",
-    LogoutAPIView.as_view()
-),
+        "logout/",
+        LogoutAPIView.as_view()
+    ),
+    path(
+        "token/refresh/",
+        TokenRefreshView.as_view()
+    ),
 ]
