@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import RegisterAPIView,LoginAPIView,ProfileAPIView,DeleteAccountAPIView
+from .views import RegisterAPIView,LoginAPIView,ProfileAPIView,DeleteAccountAPIView,LogoutAPIView
 
 
 urlpatterns = [
@@ -17,4 +17,8 @@ urlpatterns = [
         "account/",
         DeleteAccountAPIView.as_view()
     ),
+    path(
+    "logout/",
+    LogoutAPIView.as_view()
+),
 ]

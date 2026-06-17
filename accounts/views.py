@@ -9,7 +9,8 @@ from .serializers import RegisterSerializer #Register
 from .serializers import (     
     RegisterSerializer,
     LoginSerializer,
-    ProfileSerializer 
+    ProfileSerializer ,
+    LogoutSerializer
 )   
 
 from rest_framework.permissions import IsAuthenticated
@@ -115,4 +116,38 @@ class DeleteAccountAPIView(APIView):
                 "Account deleted successfully"
             },
             status=status.HTTP_200_OK
+        )
+        
+class LogoutAPIView(APIView):
+
+    permission_classes = [
+        IsAuthenticated
+    ]
+
+    def post(
+        self,
+        request
+    ):
+
+        serializer = (
+            LogoutSerializer(
+                data=request.data
+            )
+        )
+
+        if serializer.is_valid():
+
+            serializer.save()
+
+            return Response(
+                {
+                    "message":
+                    "Logout successful"
+                },
+                status=status.HTTP_200_OK
+            )
+
+        return Response(
+            serializer.errors,
+            status=status.HTTP_400_BAD_REQUEST
         )
