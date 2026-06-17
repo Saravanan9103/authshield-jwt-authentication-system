@@ -8,8 +8,11 @@ from .serializers import RegisterSerializer #Register
 
 from .serializers import (     
     RegisterSerializer,
-    LoginSerializer
-)   #Login
+    LoginSerializer,
+    ProfileSerializer 
+)   
+
+from rest_framework.permissions import IsAuthenticated
 
 
 class RegisterAPIView(APIView):
@@ -57,4 +60,59 @@ class LoginAPIView(APIView):
         return Response(
             serializer.errors,
             status=status.HTTP_400_BAD_REQUEST
+        )
+        
+class ProfileAPIView(APIView):
+
+    permission_classes = [
+        IsAuthenticated
+    ]
+
+    def get(self, request):
+
+        serializer = ProfileSerializer(
+            request.user
+        )
+
+        return Response(
+            serializer.data
+        )
+
+    def put(self, request):
+
+        serializer = ProfileSerializer(
+            request.user,
+            data=request.data,
+            partial=True
+        )
+
+        if serializer.is_valid():
+
+            serializer.save()
+
+            return Response(
+                serializer.data
+            )
+
+        return Response(
+            serializer.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )
+        
+class DeleteAccountAPIView(APIView):
+
+    permission_classes = [
+        IsAuthenticated
+    ]
+
+    def delete(self, request):
+
+        request.user.delete()
+
+        return Response(
+            {
+                "message":
+                "Account deleted successfully"
+            },
+            status=status.HTTP_200_OK
         )
