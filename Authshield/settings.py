@@ -1,3 +1,7 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 from pathlib import Path
 from datetime import timedelta
@@ -8,10 +12,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-^g(ja5@q$!0)g=@r-rkfw&c+148vb9fquof$igu3-b)2dizlmd'
-
+SECRET_KEY = os.getenv(
+    "SECRET_KEY"
+)
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.getenv(
+    "DEBUG"
+) == "True"
 
 ALLOWED_HOSTS = []
 
